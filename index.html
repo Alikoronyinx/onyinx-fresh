@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Onyinx Fresh: chicken salads, farm to plate</title>
+<meta name="description" content="Onyinx Fresh makes chicken salads that come straight from the farm to your plate.">
+<meta name="theme-color" content="#eef4e1">
+<link rel="icon" href="assets/tomato.webp">
+<link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(assets/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{
+  --ink:#1c3a22; --tomato:#d63c25; --sky1:#f3f7e8; --sky2:#cfdfb4;
+  --sage:#93a57f; --butter:#f4d988; --table:#e6bd55; --white:#fdfef9;
+  --ease:cubic-bezier(0,0,.58,1);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--sky1);overscroll-behavior:none;scrollbar-width:none;-webkit-text-size-adjust:100%}
+html::-webkit-scrollbar{display:none}
+body{font-family:"Schibsted Grotesk",Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{display:block}
+
+/* ---------- story stage ---------- */
+#track{width:1px}
+#stage{position:fixed;inset:0;overflow:hidden;pointer-events:none;user-select:none;-webkit-user-select:none}
+#stage>*{position:absolute;left:0;top:0}
+.l{will-change:transform,opacity}
+.bg{inset:0}
+#bgSky{background:linear-gradient(180deg,var(--sky1) 0%,#e4edd0 45%,var(--sky2) 100%)}
+#bgField{background:var(--sage)}
+#bgProd{background:var(--butter)}
+/* contact shadows */
+.sh{background:radial-gradient(closest-side,rgba(52,30,8,.62),rgba(52,30,8,.34) 55%,rgba(52,30,8,0))}
+#floor{background:var(--table);width:100%;height:200vh}
+.t{white-space:nowrap;line-height:1;text-align:center}
+#headline{color:var(--tomato);font-weight:700;letter-spacing:-.055em;line-height:.84;text-align:left;transform-origin:0 0}
+#headline span{display:inline}
+#lede{font-weight:500;line-height:1.3;letter-spacing:-.01em;text-align:left;text-wrap:balance}
+#tossed,#ontop{color:var(--white);font-weight:700;letter-spacing:-.055em}
+#ontop{color:var(--tomato)}
+#mark{font-weight:700;letter-spacing:-.055em}
+.lab{font-weight:600;letter-spacing:-.015em}
+#pour{font-weight:500;letter-spacing:-.015em;line-height:1.2;text-align:left}
+.cap{line-height:1.25}
+.cap b{font-weight:700;letter-spacing:-.02em;display:block}
+.cap i{font-style:normal;font-weight:500;font-size:.78em}
+.port .cap i{display:none}
+.port #pour{text-align:center}
+.port #pour br{display:none}
+
+/* ---------- nav: two small white tabs, food behind ---------- */
+nav{position:fixed;z-index:40;top:max(14px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;pointer-events:none;font-size:14px;font-weight:600;letter-spacing:-.01em}
+nav>*{pointer-events:auto;background:var(--white);border-radius:9px;display:flex;align-items:center;height:44px}
+nav a,nav button{display:flex;align-items:center;height:44px;padding:0 13px;border-radius:9px;white-space:nowrap}
+nav .brand{font-size:17px;font-weight:700;letter-spacing:-.035em;padding-left:16px}
+nav .tab a:hover,nav .tab button:hover{color:var(--tomato)}
+#navOrder{background:var(--ink);color:var(--white);padding:0 18px}
+#navOrder:hover{background:#2b5433}
+@media(max-width:640px){nav .wide{display:none}}
+
+.loading nav{opacity:0;transform:translateY(-10px)}
+.loading #intro{opacity:0;transform:translate3d(0,24px,0)}
+nav{transition:opacity 1s var(--ease),transform 1s var(--ease)}
+#intro{inset:0;transition:opacity 1s var(--ease) .12s,transform 1s var(--ease) .12s}
+#intro>*{position:absolute;left:0;top:0}
+
+/* ---------- after the story ---------- */
+#after{position:relative;z-index:20}
+.pair{position:relative;display:grid;grid-template-columns:1fr 1fr;height:100vh;height:100svh;min-height:460px;background:var(--sky2);overflow:hidden}
+.pair div{overflow:hidden;position:relative}
+.pair img{width:100%;height:100%;object-fit:cover}
+.pair .farm img{position:absolute;bottom:0;height:165%;object-position:38% 100%}
+.pair .plate img{object-position:40% 68%}
+.pair::after{content:"";position:absolute;inset:0;background:rgba(17,36,20,.34)}
+.pair h2{position:absolute;z-index:2;inset:0;display:grid;place-content:center;text-align:center;color:var(--white);font-weight:600;font-size:clamp(28px,3.9vw,60px);line-height:1.04;letter-spacing:-.04em;padding:0 20px}
+#menu{background:var(--sky1);padding:clamp(96px,11vw,150px) clamp(16px,5.4vw,78px) clamp(56px,8vw,110px)}
+#menu h2,#order h2{font-weight:700;font-size:clamp(44px,7.4vw,112px);line-height:.92;letter-spacing:-.055em}
+#menu h2{color:var(--tomato)}
+.bowls{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(40px,6vw,84px)}
+.bowl{display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:1/.84}
+.pic img{position:absolute}
+.pic .b{bottom:0;left:4%;width:92%}
+.pic .c{transition:transform .5s var(--ease)}
+@media(hover:hover){.bowl:hover .c{transform:translateY(-7%)}}
+.bowl h3{font-size:clamp(22px,2.1vw,30px);font-weight:700;letter-spacing:-.035em;margin-top:26px}
+.bowl p{margin:8px 0 20px;font-size:16px;line-height:1.5;max-width:34ch}
+.qty{margin-top:auto;display:inline-flex;align-items:center;align-self:flex-start;background:var(--white);border-radius:9px;font-weight:600}
+.qty button{width:46px;height:46px;font-size:22px;border-radius:9px;line-height:1}
+.qty button:hover{color:var(--tomato)}
+.qty button:disabled{opacity:.35;cursor:default;color:inherit}
+.qty output{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+#order{background:var(--ink);color:var(--white);padding:clamp(64px,9vw,130px) clamp(16px,5.4vw,78px) 28px}
+#order :focus-visible{outline-color:var(--white)}
+#sum{font-size:clamp(18px,1.7vw,24px);line-height:1.45;margin:24px 0 32px;max-width:40ch;min-height:2.9em}
+.cta{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:9px;background:var(--butter);color:var(--ink);font-weight:700;font-size:17px;letter-spacing:-.015em}
+.cta:hover{background:var(--white)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;margin-top:clamp(64px,9vw,130px);font-size:15px;font-weight:500}
+.foot button{min-height:32px;padding:0;font-weight:600}
+.foot button:hover{color:var(--butter)}
+@media(max-width:760px){
+  .pair{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .bowls{grid-template-columns:1fr;gap:56px}
+  .pic{max-width:420px}
+}
+@media(prefers-reduced-motion:reduce){nav,#intro,.pic .c{transition:none}}
+</style>
+</head>
+<body class="loading">
+
+<nav aria-label="Main">
+  <div class="tab">
+    <a class="brand" href="#top" data-step="0">Onyinx Fresh</a>
+    <a class="wide" href="#ingredients" data-step="1">Ingredients</a>
+    <a class="wide" href="#dressing" data-step="4">Dressing</a>
+    <a href="#menu" data-to="#menu">Menu</a>
+  </div>
+  <a id="navOrder" href="#order" data-to="#order">Order</a>
+</nav>
+
+<div id="stage">
+  <div id="bgSky" class="bg"></div>
+  <div id="bgField" class="bg l"></div>
+  <div id="bgProd" class="bg l"></div>
+  <div id="floor" class="l"></div>
+  <div id="intro">
+    <p id="lede" class="l">Chicken salads, straight from the farm to your plate.</p>
+    <h1 id="headline" class="l t">Farm to <br class="pbr">plate</h1>
+  </div>
+  <div id="tossed" class="l t">Tossed</div>
+  <div id="ontop" class="l t">Chicken on top</div>
+  <div id="mark" class="l t">Onyinx Fresh</div>
+  <img id="hills" class="l" src="assets/hills.webp" alt="">
+</div>
+<div id="track"></div>
+
+<main id="after">
+  <section class="pair" aria-labelledby="pairh">
+    <div class="farm"><img src="assets/hills.webp" alt="Rows of green and red lettuce on a farm hillside"></div>
+    <div class="plate"><img src="assets/chef.webp" alt="A cook spooning dressing over a chicken salad beside a crate of fresh lettuce"></div>
+    <h2 id="pairh">Out of the ground,<br>into your bowl.</h2>
+  </section>
+
+  <section id="menu">
+    <h2>Pick your bowl</h2>
+    <ul class="bowls" id="bowls"></ul>
+  </section>
+
+  <section id="order">
+    <h2>Your order</h2>
+    <p id="sum" aria-live="polite"></p>
+    <a class="cta" id="send" href="#menu">Choose a bowl</a>
+    <div class="foot"><span>Onyinx Fresh. Straight from the farm to your plate.</span><button type="button" data-step="0">Back to the farm</button></div>
+  </section>
+</main>
+
+<script src="assets/lenis.min.js"></script>
+<script>
+/* ------------------------------------------------------------------
+   EDIT ME: where orders are sent, and what is on the menu
+------------------------------------------------------------------- */
+const ORDER_EMAIL = '';            // e.g. 'orders@yourdomain.com'
+const MENU = [
+  {id:'l', name:'Grilled Caesar', short:'Romaine, parmesan, croutons', desc:'Chargrilled chicken on crisp romaine with shaved parmesan and sourdough croutons.', b:'bowl_l', t:'top_l', tw:54, tx:23, ty:19},
+  {id:'m', name:'The Farmhouse',  short:'Egg, avocado, tomato',        desc:'Herb-roast chicken on mixed leaves with soft egg, avocado, tomatoes and cucumber.', b:'bowl_m', t:'top_m', tw:48, tx:26, ty:20},
+  {id:'r', name:'Crispy Harvest', short:'Red cabbage, sweetcorn',      desc:'Sesame-crisp chicken on red cabbage, carrot ribbons, sweetcorn, edamame and herbs.', b:'bowl_r', t:'top_r', tw:52, tx:24, ty:15},
+];
+
+/* ---------- sprites: natural sizes of the cut-outs ---------- */
+const SPR = { // id: [file, w, h, z]
+  glass_b:['glass_back',1126,658,4],                     // back rim + inside of the bowl, behind the food
+  x_l:['romaine',362,442,5], x_r:['romaine',362,442,5], x_b:['romaine',362,442,5], x_d:['romaine',362,442,5], x_c:['cucumber',391,325,5], // extra leaves that bed the bowl
+  romaine:['romaine',362,442,5], avocado:['avocado',422,279,5], cucumber:['cucumber',391,325,5],
+  egg:['egg',364,232,5], tomato:['tomato',318,336,5], chicken:['chicken',458,267,5],
+  glass:['glass_front',1126,658,7], spoon:['spoon',978,661,7],
+  crate_l:['crate_t',422,265,8], crate_r:['crate_t',422,265,8],
+  bowl_l:['bowl_l',326,243,9], bowl_r:['bowl_r',325,245,9], top_l:['top_l',302,201,9], top_r:['top_r',316,200,9],
+  crate_m:['crate_s',428,199,10], bowl_m:['bowl_m',855,671,11], drop:['drop',128,233,12], top_m:['top_m',581,391,13],
+  herb_l:['herb_l',614,788,14], herb_r:['herb_r',632,744,14],
+};
+const ING = ['romaine','chicken','tomato','cucumber','egg','avocado'];
+const LABEL = {romaine:'Romaine',chicken:'Chicken',tomato:'Tomatoes',cucumber:'Cucumber',egg:'Eggs',avocado:'Avocado'};
+const stage = document.getElementById('stage'), $ = id => document.getElementById(id), el = {};
+$('hills').style.zIndex = 4;
+for (const id in SPR){ const i = new Image(); i.src = `assets/${SPR[id][0]}.webp`; i.alt=''; i.id='s_'+id; i.className='l'; i.style.zIndex=SPR[id][3]; stage.append(i); el[id]=i; }
+for (const k of ['l','m','r']) for (const t of ['sb_','sc_']){ const d=document.createElement('div'); d.className='l sh'; d.style.zIndex=t==='sc_'?7:k==='m'?10:8; stage.append(d); el[t+k]=d; }
+const addText = (id, cls, html) => { const d=document.createElement('div'); d.id=id; d.className='l t '+cls; d.innerHTML=html; d.style.zIndex=15; stage.append(d); el[id]=d; };
+for (const k of ING) addText('t_'+k,'lab',LABEL[k]);
+for (const m of MENU) addText('c_'+m.id,'cap',`<b>${m.name}</b><i>${m.short}</i>`);
+addText('pour','','Honey mustard, <br>poured last.');
+for (const id of ['tossed','ontop','mark','headline','lede','hills','floor','bgField','bgProd']) el[id]=$(id);
+const asp = id => SPR[id][2]/SPR[id][1];
+
+/* ---------- frame + states ---------- */
+const N = 7, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let vw,vh,W,H,u,ox,oy,port,stepPx=0,lastW=0,S=[],base={},P=0;
+const textIds = new Set(['tossed','ontop','mark','pour',...ING.map(k=>'t_'+k),...MENU.map(m=>'c_'+m.id)]);
+
+function fit(id, target){ // font size (frame units) that makes a line `target` units wide
+  el[id].style.fontSize='100px'; const w=el[id].offsetWidth; return target/w*100;
+}
+function build(){
+  vw=innerWidth; vh=innerHeight; port = vw/vh < .9;
+  [W,H] = port ? [390,844] : [1440,900];
+  u=Math.min(vw/W,vh/H); ox=(vw-W*u)/2; oy=(vh-H*u)/2;
+  document.body.classList.toggle('port',port);
+  if (vw!==lastW){ stepPx=Math.max(320,vh); lastW=vw; }
+  $('track').style.height=(N*stepPx+vh)+'px';
+  const BELOW=(vh-oy)/u, ABOVE=-oy/u, full=vw/u;
+  const spread = port ? clamp(full/390*.92,1,1.55) : 1, sx=x=>W/2+(x-W/2)*spread;
+  const D=(d,p)=>port?p:d, cx=W/2;
+  const navBottom=(14+44+8-oy)/u;
+
+  /* type sizes */
+  document.querySelector('.pbr').style.display = port?'':'none';
+  const fs={};
+  fs.headline = port ? fit('headline', Math.min(full,460)-40) : fit('headline', 1284);
+  fs.headline = Math.min(fs.headline, D(232,130));
+  fs.tossed = fit('tossed', D(1120,366));
+  fs.ontop  = fit('ontop', D(1120,362));
+  fs.mark   = fit('mark', D(1000,354));
+  fs.lede=Math.max(17/u,D(25,18)); fs.pour=Math.max(17/u,D(34,19));
+  for (const k of ING) fs['t_'+k]=Math.max(13/u,D(24,16));
+  for (const m of MENU) fs['c_'+m.id]=Math.max(13/u,D(21,14));
+  for (const k in fs) el[k].style.fontSize=fs[k]*u+'px';
+  el.lede.style.width = D(350,250)*Math.max(1,fs.lede/D(25,18))*u+'px';
+
+  /* hills */
+  const CREST=.30, hill=D(452,372), hillPx=oy+hill*u;
+  const hh=Math.max(vw*.5625,(vh-hillPx)/(1-CREST)*(port?1.04:1)+2), hw=hh/.5625;
+  el.hills.style.width=hw+'px'; el.hills.style.height=hh+'px'; el.hills.style.left='50%'; el.hills.style.marginLeft=-hw/2+'px';
+  const hTop=hillPx-CREST*hh, hTopF=(hTop-oy)/u, down=BELOW-hTopF+40;
+  base.hTop=hTop;
+
+  const left=cx-Math.min(full,460)/2+20;
+  /* herbs */
+  const hbW=D(300,132);
+
+  /* glass bowl, spoon, drop */
+  const gW=D(800,368), gH=gW*asp('glass'), gTop=D(176,292);
+  const TIP=.807, spW=Math.max(D(920,430),(full/2)/TIP+12), spH=spW*asp('spoon'), spX=cx+spW*(.5-TIP);
+  const tip=D(clamp(ABOVE+spH+16,636,740),540), dW=D(50,36), dH=dW*asp('drop');
+  /* big bowl */
+  const big={w:D(780,Math.min(full,480)*1.36),top:D(492,456)}; big.h=big.w*asp('bowl_m');
+  const topOn=(w,top,bid)=>{const m=MENU.find(m=>'bowl_'+m.id===bid), tid='top_'+m.id, tw=w*m.tw/92; return {x:0,y:top+w*asp(bid)*D7[m.id],w:tw};};
+  const D7={l:.30,m:.36,r:.26};
+  /* final row */
+  const row = port
+    ? {l:{x:sx(100),cw:172,cy:360,bw:160},m:{x:cx,cw:232,cy:684,bw:224},r:{x:sx(290),cw:172,cy:360,bw:160},floor:436}
+    : {l:{x:300,cw:344,cy:574,bw:310},m:{x:720,cw:420,cy:598,bw:372},r:{x:1140,cw:344,cy:574,bw:310},floor:742};
+  for (const k of ['l','m','r']){ const r=row[k], ca=asp('crate_'+k)*r.cw; r.ch=ca; r.bh=r.bw*asp('bowl_'+k); r.bTop=r.cy+ca*D(.2,.2)-r.bh; r.cap=r.cy+ca; }
+  const rise=D(420,560)+Math.max(0,BELOW-H);
+  const gone=BELOW-Math.min(row.l.bTop,row.m.bTop)+140;
+
+  const grid = port
+    ? {c:[sx(105),sx(285)],y:[228,440,652],l:[138,350,562],n:2,w:{romaine:112,chicken:152,tomato:124,cucumber:146,egg:142,avocado:152}}
+    : {c:[300,720,1140],y:[340,704],l:[176,552],n:3,w:{romaine:206,chicken:290,tomato:218,cucumber:258,egg:258,avocado:278}};
+  const hero = port
+    ? {romaine:[62,462,74,-8],chicken:[322,470,92,-8],tomato:[196,500,66,6],cucumber:[312,586,74,8],egg:[78,600,74,-10],avocado:[206,640,84,8]}
+    : {romaine:[214,586,132,-8],chicken:[1010,560,158,-8],tomato:[520,620,112,6],cucumber:[1196,636,132,8],egg:[760,690,130,-8],avocado:[440,772,140,-10]};
+  const gather = port
+    ? {romaine:[-72,-34,104,-14],chicken:[0,48,130,-6],tomato:[74,-30,92,10],cucumber:[0,-46,104,0],egg:[-66,44,92,-10],avocado:[76,42,104,12]}
+    : {romaine:[-160,-50,190,-14],chicken:[0,84,240,-6],tomato:[150,-56,170,10],cucumber:[0,-70,196,0],egg:[-150,74,176,-10],avocado:[160,70,206,12]};
+  /* the pile, in bowl widths from the bowl's top centre: x, y, width, degrees. One layout for every screen. */
+  const PILE = {
+    x_b:[.00,.07,.33,6], romaine:[-.27,.09,.33,-30], x_r:[.27,.09,.33,30],
+    x_l:[-.20,.295,.36,-52], x_d:[.20,.295,.36,52], x_c:[.205,.365,.22,24],
+    avocado:[.17,.14,.32,12], cucumber:[-.11,.175,.30,-6],
+    egg:[-.205,.315,.25,-10], tomato:[.15,.295,.25,8], chicken:[-.01,.425,.37,-4],
+  }, EXTRA=['x_l','x_d','x_r','x_b','x_c'];
+  const inGlass={}; for(const k in PILE){ const q=PILE[k]; inGlass[k]=[cx+q[0]*gW, gTop+q[1]*gW, q[2]*gW, q[3]]; }
+  const gC=[cx,D(250,262)];
+  const shift4=ABOVE-gTop-gH-60, shift5=shift4-120;
+
+  S=[];
+  for (let i=0;i<=N;i++){
+    const s={};
+    s.bgField={o:i>=2&&i<=4?1:0}; s.bgProd={o:i>=5?1:0};
+    const dn=i?down:0;
+    s.hills={dy:dn,o:1};
+    s.headline={x:port?left:78,y:D(hill-fs.headline*.68-.035*Math.max(0,hh/u-810),hill-fs.headline*1.46),dy:dn,o:1};
+    s.lede={x:D(84,left+2),y:D(Math.max(124,navBottom+10),Math.max(96,navBottom+14)),dy:i?-30:0,o:i?0:1};
+    s.herb_l={px:1,x:hbW*u*.44,y:vh-hbW*u*asp('herb_l')*.36,w:hbW,dy:i?BELOW-(vh-hbW*u*asp('herb_l')*.86-oy)/u+40:0,o:1};
+    s.herb_r={px:1,x:vw-hbW*u*.44,y:vh-hbW*u*asp('herb_r')*.36,w:hbW,dy:i?BELOW-(vh-hbW*u*asp('herb_r')*.86-oy)/u+40:0,o:1};
+    ING.forEach((k,n)=>{
+      const gx=grid.c[n%grid.n], gy=grid.y[n/grid.n|0], ly=grid.l[n/grid.n|0], q=inGlass[k]; let v;
+      if(i===0){const h=hero[k];v={x:sx(h[0]),y:h[1],w:h[2],r:h[3],o:1}}
+      else if(i===1)v={x:gx,y:gy,w:grid.w[k],r:0,o:1};
+      else if(i===2){const g=gather[k];v={x:gC[0]+g[0],y:gC[1]+g[1],w:g[2],r:g[3],o:1}}
+      else v={x:q[0],y:q[1]+(i===3?0:i===4?shift4:shift5),w:q[2],r:q[3],o:i<=4?1:0};
+      s[k]=v; s['t_'+k]={x:gx,y:ly+(i===0?24:i===1?0:-14),o:i===1?1:0};
+    });
+    EXTRA.forEach((k,n)=>{ const q=inGlass[k], h=q[2]*1.3; // wait above the screen, then drop in with the rest
+      s[k]={x:q[0],y:i<=2?ABOVE-h-n*30:q[1]+(i===3?0:i===4?shift4:shift5),w:q[2],r:i<=2?q[3]*.3:q[3],flip:k==='x_r'||k==='x_d',o:i<=4?1:0}; });
+    s.glass_b=s.glass={x:cx,w:gW,y:gH/2+(i<=1?BELOW+60:i===2?D(690,640):i===3?gTop:gTop+(i===4?shift4:shift5)),o:1};
+    const ty=D(700,616), tOut=Math.min(shift4,ABOVE-ty-fs.tossed*.6);
+    s.tossed={x:cx,y:i<=2?BELOW+fs.tossed:i===3?ty:ty+tOut-(i===4?0:60),o:i>=5?0:1};
+    /* spoon is placed by the tip of its drip */
+    const tipY=i<=3?BELOW+spH+70:i===4?tip:ABOVE-40;
+    s.spoon={x:spX,y:tipY-spH/2,w:spW,o:1};
+    s.pour={x:D(1130,cx),y:D(430,712)+(i<=3?120:i===4?0:-200),o:i===4?1:0};
+    s.drop = i<=3?{x:cx,y:tipY-dH*.3,w:dW*.35,o:0}:i===4?{x:cx,y:tip+dH*.62,w:dW,o:1}:{x:cx,y:big.top+big.h*.34,w:dW*.8,o:0};
+    /* middle bowl + its chicken */
+    const m=row.m, mb=i<=4?{w:big.w,top:BELOW+40}:i<=6?big:{w:m.bw,top:m.bTop};
+    s.bowl_m={x:cx,y:mb.top+mb.w*asp('bowl_m')/2,w:mb.w,o:1};
+    const on=topOn(mb.w,mb.top,'bowl_m'), th=on.w*asp('top_m');
+    s.top_m={x:cx,y:i<=5?ABOVE-th*.75:on.y,w:on.w,r:i<=5?-16:0,o:1};
+    s.crate_m={x:cx,y:m.cy+m.ch/2+(i<=5?gone:i===6?rise:0),w:m.cw,o:1};
+    for(const k of ['l','r']){const r=row[k],d=i<=5?gone:i===6?rise:0,tp=topOn(r.bw,r.bTop,'bowl_'+k);
+      s['crate_'+k]={x:r.x,y:r.cy+r.ch/2+d,w:r.cw*1,flip:k==='r',o:1};
+      s['bowl_'+k]={x:r.x,y:r.bTop+r.bh/2+d,w:r.bw,o:1};
+      s['top_'+k]={x:r.x,y:tp.y+d,w:tp.w,o:1};}
+    s.floor={y:row.floor+(i<=5?gone:i===6?rise:0)};
+    for(const k of ['l','m','r']) s['c_'+k]={x:row[k].x,y:row[k].cap+D(38,18)+(i<7?30:0),o:i===7?1:0};
+    const oy6=D(250,268);
+    s.ontop={x:cx,y:i<=4?oy6+90:i<=6?oy6:oy6-120,o:i===5||i===6?1:0};
+    const my=Math.max(D(176,158),navBottom+fs.mark*.42);
+    s.mark={x:cx,y:my-(i<7?18:0),o:i===7?1:0};
+    S.push(s);
+  }
+  for(const k of ['l','m','r']){ const r=row[k]; for(const [id,w,h] of [['sb_'+k,r.bw*.74,r.ch*.3],['sc_'+k,r.cw*1.12,r.ch*.24]]){ el[id].style.width=w*u+'px'; el[id].style.height=h*u+'px'; }
+    S.forEach((s,i)=>{const d=i<=5?gone:i===6?rise:0; s['sb_'+k]={x:r.x,y:r.bTop+r.bh*.965+d,o:1}; s['sc_'+k]={x:r.x,y:r.cy+r.ch*.985+d,o:1};}); }
+  /* base size of each sprite = its largest displayed size, so nothing is scaled up */
+  for(const id in SPR){ base[id]=Math.max(...S.map(s=>s[id].w)); el[id].style.width=base[id]*u+'px'; el[id].style.height=base[id]*u*asp(id)+'px'; }
+}
+
+/* ---------- render: linear scrub between two states ---------- */
+function render(){
+  const i=Math.min(N-1,Math.floor(P)), t=P-i, A=S[i], B=S[i+1];
+  for(const id in A){
+    const a=A[id], b=B[id], L=(k,d)=>lerp(a[k]??d,b[k]??d,t), e=el[id], st=e.style;
+    let o=L('o',1);
+    if(textIds.has(id)||id==='lede'){ const p=a.o, q=b.o; if(p>q) o=1-clamp(t/.4,0,1); else if(q>p) o=clamp((t-.55)/.45,0,1); } // words never overlap words
+    if(id==='drop'&&i===4) o=1-Math.pow(t,6);            // stays solid until it meets the leaves
+    st.opacity=o; st.visibility=o<.004?'hidden':'visible';
+    if(id==='bgField'){ if(i===4) st.opacity=1; continue; } // butter fades in over sage, no flash of sky
+    if(id==='bgProd') continue;
+    const dy=L('dy',0);
+    if(id==='hills'){ st.transform=`translate3d(0,${base.hTop+dy*u}px,0)`; continue; }
+    if(id==='floor'){ st.transform=`translate3d(0,${oy+L('y')*u}px,0)`; continue; }
+    const x=a.px?L('x'):ox+L('x')*u, y=(a.px?L('y'):oy+L('y')*u)+dy*u;
+    if(id==='headline'||id==='lede'){ st.transform=`translate3d(${x}px,${y}px,0)`; continue; }
+    if(textIds.has(id)||id[0]==='s'&&id[2]==='_'){ st.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`; continue; }
+    const sc=L('w')/base[id];
+    st.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) rotate(${L('r',0)}deg) scale(${a.flip?-sc:sc},${sc})`;
+  }
+}
+
+/* ---------- scrolling ---------- */
+history.scrollRestoration='manual'; scrollTo(0,0);
+const bez=x=>{ // cubic-bezier(0,0,.58,1)
+  let t=x; for(let n=0;n<8;n++){const f=3*(1-t)*t*t*.58+t*t*t-x, d=6*(1-t)*t*.58-3*t*t*.58+3*t*t; if(Math.abs(d)<1e-5)break; t-=f/d;} t=clamp(t,0,1);
+  return 3*(1-t)*t*t+t*t*t; };
+const lenis = reduce ? null : new Lenis({lerp:.1,smoothWheel:true,syncTouch:false});
+let dir=1,lastIn=0,lastMove=0,touching=false,settling=false,wheeled=false,prevY=0;
+function go(px,dur){
+  if(!lenis){ scrollTo(0,px); return; }
+  settling=true; wheeled=false;
+  lenis.scrollTo(px,{duration:dur,easing:bez,force:true,onComplete:()=>{settling=false}});
+}
+const goStep=n=>{ n=clamp(n,0,N); go(n*stepPx,clamp(Math.abs(n-scrollY/stepPx),.35,1.6)); };
+const now=()=>performance.now();
+addEventListener('wheel',e=>{ if(e.ctrlKey)return; lastIn=now(); settling=false; wheeled=true; if(e.deltaY)dir=Math.sign(e.deltaY); },{passive:true});
+addEventListener('touchstart',()=>{ touching=true; settling=false; wheeled=false; lastIn=now(); lenis&&lenis.scrollTo(scrollY,{immediate:true,force:true}); },{passive:true});
+for(const ev of ['touchend','touchcancel']) addEventListener(ev,e=>{ touching=e.touches.length>0; lastIn=now(); },{passive:true});
+let mouse=false; addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse') mouse=true; }); addEventListener('pointerup',()=>{ mouse=false; lastIn=now(); });
+
+function settle(t){
+  if(settling||touching||mouse||t-lastIn<140) return;
+  const gliding=wheeled&&lenis&&Math.abs(lenis.targetScroll-scrollY)>1;
+  if(!gliding&&t-lastMove<140) return;
+  const p=(gliding?lenis.targetScroll:scrollY)/stepPx;          // where the glide would come to rest
+  if(p>=N||scrollY>=N*stepPx-1) return;                          // past the story: scroll freely
+  const f=Math.floor(p+1e-4), r=p-f;
+  if(r<.002&&!gliding) return;
+  const goal=dir>0?(r>.08?f+1:f):(r<.92?f:f+1), left=Math.abs(goal-scrollY/stepPx);
+  if(left*stepPx<1) return;
+  reduce?scrollTo(0,goal*stepPx):go(goal*stepPx,Math.max(.25,Math.min(left,1.6)));
+}
+let shown=-1;
+function frame(t){
+  lenis&&lenis.raf(t);
+  const y=scrollY; if(Math.abs(y-prevY)>.5){ if(!wheeled)dir=Math.sign(y-prevY); lastMove=now(); prevY=y; }
+  P=clamp(y/stepPx,0,N);
+  if(P!==shown){ render(); shown=P; }
+  stage.style.visibility = y>N*stepPx+vh ? 'hidden':'visible';
+  settle(now());
+  requestAnimationFrame(frame);
+}
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea')) return;
+  if(e.key===' '&&e.target.closest('a,button')) return;
+  const y=scrollY, inStory=y<N*stepPx-2, p=y/stepPx;
+  if(e.key==='Home'){ e.preventDefault(); goStep(0); return; }
+  const d=(e.key==='ArrowDown'||e.key==='PageDown'||(e.key===' '&&!e.shiftKey))?1:(e.key==='ArrowUp'||e.key==='PageUp'||(e.key===' '&&e.shiftKey))?-1:0;
+  if(!d) return;
+  if(d>0&&inStory){ e.preventDefault(); goStep(Math.floor(p+.02)+1); }
+  if(d<0&&y<=N*stepPx+2){ e.preventDefault(); goStep(Math.ceil(p-.02)-1); }
+});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-step],[data-to]'); if(!a) return; e.preventDefault();
+  if(a.dataset.step!==undefined) goStep(+a.dataset.step);
+  else { const top=document.querySelector(a.dataset.to).getBoundingClientRect().top+scrollY; go(top,clamp(Math.abs(top-scrollY)/stepPx,.35,1.6)); }
+});
+let rz; addEventListener('resize',()=>{ cancelAnimationFrame(rz); rz=requestAnimationFrame(()=>{
+  const p=scrollY/stepPx, inStory=p<=N, old=stepPx; build(); shown=-1;
+  if(inStory&&old!==stepPx){ lenis?(lenis.resize(),lenis.scrollTo(p*stepPx,{immediate:true,force:true})):scrollTo(0,p*stepPx); }
+}); });
+
+/* ---------- menu + order ---------- */
+const qty={l:0,m:0,r:0};
+$('bowls').innerHTML=MENU.map(m=>`<li class="bowl"><div class="pic"><img class="b" src="assets/${m.b}.webp" alt="${m.name} chicken salad"><img class="c" src="assets/${m.t}.webp" alt="" style="width:${m.tw}%;left:${m.tx}%;top:${m.ty}%"></div>
+<h3>${m.name}</h3><p>${m.desc}</p><div class="qty"><button type="button" data-q="${m.id}" data-d="-1" aria-label="Remove one ${m.name}">&minus;</button><output id="q_${m.id}">0</output><button type="button" data-q="${m.id}" data-d="1" aria-label="Add one ${m.name}">+</button></div></li>`).join('');
+function order(){
+  const lines=MENU.filter(m=>qty[m.id]).map(m=>`${qty[m.id]} × ${m.name}`), n=qty.l+qty.m+qty.r;
+  for(const m of MENU){ $('q_'+m.id).textContent=qty[m.id]; document.querySelector(`[data-q="${m.id}"][data-d="-1"]`).disabled=!qty[m.id]; }
+  $('navOrder').textContent=n?`Order (${n})`:'Order';
+  $('sum').textContent=n?lines.join(', '):'Nothing here yet. Add a bowl from the menu and it will show up here.';
+  const s=$('send');
+  if(n){ s.textContent='Email this order'; delete s.dataset.to; s.href=`mailto:${ORDER_EMAIL}?subject=${encodeURIComponent('Onyinx Fresh order')}&body=${encodeURIComponent('Hello Onyinx Fresh,\n\nI would like to order:\n'+lines.join('\n')+'\n\nName:\nPick-up or delivery:\n')}`; }
+  else { s.textContent='Choose a bowl'; s.href='#menu'; s.dataset.to='#menu'; }
+}
+$('bowls').addEventListener('click',e=>{ const b=e.target.closest('[data-q]'); if(!b)return; const k=b.dataset.q; qty[k]=clamp(qty[k]+ +b.dataset.d,0,99); order(); });
+order();
+
+/* ---------- start ---------- */
+build(); render(); requestAnimationFrame(frame);
+Promise.race([
+  Promise.all([document.fonts.load('700 100px "Schibsted Grotesk"'),...[...stage.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))]),
+  new Promise(r=>setTimeout(r,2500))
+]).then(()=>{ build(); shown=-1; document.body.classList.remove('loading'); });
+document.fonts.ready.then(()=>{ build(); shown=-1; });
+</script>
+</body>
+</html>
